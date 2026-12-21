@@ -1,4 +1,4 @@
-"""What Claude models accept, checked live (work plan Part 3, step 4).
+"""What Claude models accept, checked live.
 
     uv run python scripts/probe_anthropic.py
 

@@ -179,7 +179,7 @@ is several times a step. Full table: `docs/telemetry/bench_derive_2026-11-30.md`
 
 Neither cost is what limits a run's length. A run of thousands of turns
 overflows the model's context window long before its bookkeeping matters, and
-this runtime does no context management (`docs/parked.md`). Reading only the
+this runtime does no context management. Reading only the
 last line for `seq`, instead of counting every line, is parked with the trigger
 "the per-step total passes the threshold".
 

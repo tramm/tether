@@ -227,7 +227,7 @@ guaranteed. If the model replies in text, the run is FAILED with the text kept; 
 it calls another tool, the tool runs and the run stops on its turn limit
 (`docs/state_machine.md` 6.1). Measured 30 Nov: with forcing turned off on Haiku
 5.5 and 3 turns, 8 of 10 runs reached the last turn and all 8 called the answer
-tool ([agent-evals](https://github.com/tramm/agent-evals), `docs/evals_claude_2026-11-30.md`).
+tool ([agent-evals](https://github.com/tramm/agent-evals), records in `src/evals/runs/qa_agent@claude-haiku-5-5+no-forcing+turns3/`).
 Revisit when: a model on the OpenAI or Converse adapter rejects forcing (the same
 setting there), or runs on those models end on the last turn without the answer.
 
@@ -248,7 +248,7 @@ answer tool.
 What should happen: on the last turn, tool calls without the terminal tool are
 not run, and the run is FAILED, naming the tools called instead. That is the
 same rule as a text reply on that turn. The calls are already in the log
-(`ModelCallFinished`), so nothing is lost. Parked: `docs/parked.md`.
+(`ModelCallFinished`), so nothing is lost. Parked.
 Revisit when: a run ends on the last turn with another tool called, or a model
 that rejects forcing is used with tools that need approval or have side effects.
 

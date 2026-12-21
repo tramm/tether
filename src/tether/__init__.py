@@ -4,6 +4,8 @@ from .agent import Agent as Agent
 from .anthropic import AnthropicModel as AnthropicModel
 from .anthropic.anthropic_provider import AnthropicProvider as AnthropicProvider
 from .app import AgentApp as AgentApp
+from .approval_service import ApprovalResult as ApprovalResult
+from .approvals import Person as Person
 from .config import AgentConfig as AgentConfig
 from .config import ClientConfig as ClientConfig
 from .converse import ConverseModel as ConverseModel
@@ -13,6 +15,7 @@ from .model import Provider as Provider
 from .openai.api import CompletionsModel as CompletionsModel
 from .openai.api import ResponsesModel as ResponsesModel
 from .openai.openai_provider import OpenAIProvider as OpenAIProvider
+from .tool_registry import DefaultToolset as DefaultToolset
 from .tool_registry import InputToolConfig as InputToolConfig
 from .tool_registry import TerminalToolConfig as TerminalToolConfig
 from .tool_registry import ToolRegistry as ToolRegistry

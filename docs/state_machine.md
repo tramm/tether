@@ -1,7 +1,6 @@
 # Agent loop as a state machine
 
-_Design of the loop as built, on `main` after PR #3 (2026-11-11). Open items
-and ideas are in `docs/parked.md`; each design decision is recorded with its
+_Design of the loop as built. Each design decision is recorded with its
 reasons and "revisit when" in `docs/decisions.md` (summarised in section 13);
 telemetry is in `docs/telemetry.md`._
 
@@ -536,7 +535,7 @@ error result; resolution expiry fails the run.
 
 ### 10.6 Parked, not built: recording a refused answer (30 Nov)
 
-_Parked 30 Nov (`docs/parked.md`): an audit feature, not needed for the
+_Parked 30 Nov: an audit feature, not needed for the
 measurements, and it changes how four readers find a run's last fact. Today a
 refused answer is written only to the application log. The design below is
 kept for when it is needed._
@@ -557,8 +556,7 @@ reason)`:
 - `reason`: `not_waiting` or `wrong_request` (the `ApprovalResult` value).
 
 The name and the `answer` field leave room for resolutions later (`"result"`,
-`"did_not_run"`); this proposal covers approval answers only, as the work plan
-asks.
+`"did_not_run"`); this proposal covers approval answers only.
 
 **It is an annotation, not a step.** `derive` ignores it, and so must
 everything that reads "the run's last fact". Those readers today:

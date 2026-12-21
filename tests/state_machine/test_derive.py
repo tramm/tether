@@ -569,7 +569,7 @@ def test_step_on_a_terminal_or_suspended_state_raises(state):
 # --- the last turn when the terminal call is requested, not forced ------------
 # docs/state_machine.md 6.1: on a model that rejects a forced tool choice the
 # adapter sends `auto`, so the last reply can be any of four things. Each test
-# is one row of that table, as derive stands today (work plan Part 3, step 2).
+# is one row of that table, as derive stands today.
 
 LAST_TURN = make_agent_config(terminal_tool=TERMINAL, max_turns=2)
 FIRST = make_tool_call(name="add_tool", arguments={"num": 1})

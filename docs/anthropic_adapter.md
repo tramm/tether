@@ -9,9 +9,10 @@ The adapter is a fourth `Model` (`render`, `send`, `parse`) and a `Provider`, in
 `anthropic` 0.120.2. Sources: the Claude API reference (cached 3 Nov 2026) and the
 installed SDK.
 
-What the current models accept, checked live: `docs/anthropic_probe_2026-11-30.md`.
-Which model the eval run used, and why: the eval harness
-([agent-evals](https://github.com/tramm/agent-evals), `docs/claude_model_choice.md`).
+Checked live on 30 Nov: Claude Haiku 5.5 accepts a forced tool choice with thinking
+disabled or on; Sonnet 5.5 rejects a forced tool choice and `thinking: disabled`
+(400s) and accepts `between_tools`; stored assistant turns, thinking blocks
+included, replay unchanged.
 
 - **Forced tool choice.** Claude Haiku 5.5 accepts it; Sonnet 5.5 and Opus 5.5
   return a 400. For models that reject it, the adapter sends `auto` instead and
@@ -98,4 +99,4 @@ runtime cannot see or record them. A spend-cap 429 is told apart by the body's
 1. **The notice merged into the tool-results message** by the adapter, rather than sent as a separate user message (§1)? _Agreed 30 Nov._
 2. **A new usage key, `cache_write_tokens`** (§3), shown in the cost table? _Agreed 30 Nov._
 3. **Caching on by default** in this adapter, rather than as an option? _Agreed 30 Nov._
-4. The Converse usage check is parked, not done here (§3)? _Agreed 30 Nov: parked in `docs/parked.md`._
+4. The Converse usage check is parked, not done here (§3)? _Agreed 30 Nov: parked._

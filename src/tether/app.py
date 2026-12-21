@@ -19,9 +19,11 @@ from typing import Literal, NamedTuple, assert_never
 from pydantic import BaseModel
 
 from .agent import Agent
+from .approval_service import ApprovalResult, ApprovalService, ApproveAction
 from .errors import AgentError, AppendConflict, RepositoryError
 from .event_repo import EventRepository
 from .events import (
+    ApprovalRequestFinished,
     Event,
     ModelCallStarted,
     OutcomeResolved,
@@ -299,6 +301,23 @@ class AgentApp:
         run = self.repo.get_run_record(run_id)
         starts = [i for i, event in enumerate(run.log) if isinstance(event, ModelCallStarted)]
         return self.agent_for_run(run_id).messages_sent(run, starts[call])
+
+    def approve(
+        self, run_id: str, by: str, comment: str = "", *, approved: bool = True
+    ) -> ApprovalResult:
+        """Answer the approval request the run is waiting on, as `by`, one of the
+        approvers the request named; `approved=False` denies it, and the model is
+        told. The rules are ApprovalService's: the answer is recorded only if the
+        run is still waiting on that request (a second answer is refused). Resume
+        the run afterwards (`resume`, or the worker)."""
+        try:
+            last = self.repo.restore(run_id)[-1]
+        except RepositoryError:
+            return ApprovalResult.UNKNOWN_RUN
+        call_id = last.tool_call.id if isinstance(last, ApprovalRequestFinished) else ""
+        return ApprovalService(self.repo).approve_action(
+            ApproveAction(comment, approved=approved, id=run_id, approver=by, tool_call_id=call_id)
+        )
 
     def cancel(self, run_id: str, by: str, reason: str | None = None) -> CancelResult:
         """Record a person's request to stop the run (a RunCancelled fact).

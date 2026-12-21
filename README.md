@@ -46,17 +46,38 @@ non-idempotent tool waits for a person to say what happened.
 | Concurrency | Compare-and-append and a lease per run: answers, cancels, expiries and workers never contradict each other | §9 |
 | Telemetry | OpenTelemetry spans and metrics (`gen_ai.*`, `agent.*`), timestamped log lines, standard logging | [telemetry](docs/telemetry.md) |
 
-## An approval and a resume
+## An agent
 
-A tool that sends something needs a person's yes. The run stops at the request, the
-answer is written to the run's log, and any process can resume the run from there.
+A tool is a typed Python function. The agent runs until the model calls the
+terminal tool with its answer.
 
 ```python
-from tether import Agent, AgentApp, AgentConfig, AgentOutcome, ClientConfig, OpenAIProvider, ResponsesModel, ToolRegistry, add_tool
-from tether.approval_service import ApprovalService, ApproveAction
-from tether.approvals import Person
+from tether import Agent, AgentApp, AgentConfig, ClientConfig, OpenAIProvider, ResponsesModel, ToolRegistry, add_tool
 from tether.event_repo import FileEventRepository
-from tether.tool_registry import DefaultToolset
+
+@add_tool
+def get_weather(city: str) -> str:
+    """Current weather for a city."""
+    return f"Windy in {city}"
+
+registry = ToolRegistry()
+registry.add(get_weather)
+client = ClientConfig(model="gpt-5.6")
+model = ResponsesModel(client, OpenAIProvider(client))
+config = AgentConfig(max_turns=3, input_token_budget=20_000, output_token_budget=2_000)
+app = AgentApp([Agent(model, registry, config, name="weather")], FileEventRepository("./runs"))
+
+response = app.execute("weather", goal="What is the weather in Chennai?")
+print(response.outcome, response.raw)     # COMPLETED, the answer
+```
+
+## A tool that needs a person's yes
+
+Put the tool in a toolset that names its approvers. The run stops at the request,
+and the answer is written to the run's log. Any process can then resume it.
+
+```python
+from tether import DefaultToolset, Person
 
 @add_tool
 def send_notice(to: str, text: str) -> str:
@@ -67,29 +88,19 @@ toolset = DefaultToolset(approvers=[Person("ram")])
 toolset.add_tool(send_notice, approval_required=True)
 registry = ToolRegistry()
 registry.add_toolset(toolset)
-
-repo = FileEventRepository("./runs")
-model_config = ClientConfig(model="gpt-5.6")
-config = AgentConfig(max_turns=3, input_token_budget=20_000, output_token_budget=2_000)
-agent = Agent(ResponsesModel(model_config, OpenAIProvider(model_config)), registry, config, name="notices")
-app = AgentApp([agent], repo)
+app = AgentApp([Agent(model, registry, config, name="notices")], FileEventRepository("./runs"))
 
 response = app.execute("notices", goal="Tell ACME their order shipped.")
-assert response.outcome == AgentOutcome.WAITING      # the log ends with the approval request
-print(response.waiting)                              # the call to answer: send_notice, and its id
+print(response.outcome)                   # WAITING: the log ends with the approval request
 
-# Later, in any process: a person approves, and the run resumes from its log.
-ApprovalService(repo).approve_action(ApproveAction(
-    "ok", approved=True, id=response.id, approver="ram",
-    tool_call_id=response.waiting.tool_call_id,
-))
-final = app.resume(response.id)                      # the notice is sent once; the model finishes
-print(final.outcome, final.raw)                      # COMPLETED, the terminal tool's payload
+# Later, in any process with the same app:
+app.approve(response.id, by="ram")        # or approved=False, and the model is told
+app.resume(response.id)                   # the notice is sent once; the run completes
 ```
 
-The same steps run offline in the test suite with a scripted model
-(`tests/state_machine/test_approval.py`). In an application, the HTTP API's approvals
-page records the answer, and the worker resumes the run.
+The approval flow runs offline in the test suite with a scripted model
+(`tests/unit/test_app_approve.py`). In an application, the HTTP API's approvals page
+records the answer and the worker resumes the run.
 
 ## Quickstart
 
@@ -163,14 +174,12 @@ main.py                API factory for the horoscope example (uvicorn main:api -
 | [decisions.md](docs/decisions.md) | Every design decision, with its reasons and what would make us revisit it |
 | [telemetry.md](docs/telemetry.md) | Spans, metrics, logging, log-line timestamps, and what the bookkeeping costs |
 | [anthropic_adapter.md](docs/anthropic_adapter.md) | The Anthropic Messages adapter: rendering, stop reasons, usage, errors |
-| [anthropic_probe_2026-11-30.md](docs/anthropic_probe_2026-11-30.md) | What Claude Haiku 5.5 and Sonnet 5.5 accept, checked live |
 | [design.md](docs/design.md) | Coding rules |
-| [parked.md](docs/parked.md) | Open items: features not built, cleanup, ideas |
 
 ## What is not built
 
 Tool run context, retrying failed runs, notifying approvers, MCP tools, a database
-repository, context management for long runs. See [parked](docs/parked.md).
+repository, context management for long runs.
 
 ## Evidence
 

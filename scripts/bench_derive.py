@@ -1,5 +1,4 @@
-"""What the runtime's own bookkeeping costs per step as a run's log grows
-(work plan Part 2, step 4, and its addendum).
+"""What the runtime's own bookkeeping costs per step as a run's log grows.
 
     PYTHONPATH=src:tests uv run python scripts/bench_derive.py [--sizes 10,100,1000,10000] [--result-bytes 2000]
 
