@@ -1,6 +1,6 @@
 [project]
 name = "tether"
-version = "0.1.0"
+version = "0.1.1"
 description = "An agent runtime built as an event-sourced state machine: every run is an append-only log of facts, so it can stop, wait for a person, and resume anywhere."
 readme = "README.md"
 license = "MIT"
