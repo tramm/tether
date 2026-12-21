@@ -136,7 +136,7 @@ def test_invariant_on_turn_budget_exit(run_dir: Path):
 
 def test_invariant_on_token_budget_exit(run_dir: Path):
     call = make_tool_call(name="add_tool", arguments={"num": 1})
-    response, client = run(
+    response, _client = run(
         [make_tool_call_result(call, usage=make_usage(10, 600))] * 3,
         config=make_agent_config(
             max_turns=5, output_token_budget=1000, min_viable_call=100
@@ -301,7 +301,7 @@ def test_no_forcing_without_a_terminal_tool():
 def test_system_prompt_base_first_instruction_last(
     system: str, terminal: TerminalToolConfig | None, expected: str | None
 ):
-    response, client = run(
+    _response, client = run(
         [make_done_result()],
         config=make_agent_config(terminal_tool=terminal),
         system=system,

@@ -33,9 +33,9 @@ from tools import add_tool, get_horoscope, get_weather
 from tether.errors import RunError
 from tether.events import (
     ApprovalDenied,
-    OutcomeResolved,
     CallModelAction,
     ModelCallStarted,
+    OutcomeResolved,
     RequestApprovalAction,
     RunToolAction,
     ToolCallStarted,
@@ -52,8 +52,20 @@ from tether.state import (
     Refused,
     ToolCallPending,
 )
-from tether.tool_registry import TerminalToolConfig, ToolRegistry, ToolResult, ToolResults
-from tether.types import AUTO, AssistantTurn, Message, Named, StopReason, ToolCallPendingReason
+from tether.tool_registry import (
+    TerminalToolConfig,
+    ToolRegistry,
+    ToolResult,
+    ToolResults,
+)
+from tether.types import (
+    AUTO,
+    AssistantTurn,
+    Message,
+    Named,
+    StopReason,
+    ToolCallPendingReason,
+)
 
 TERMINAL = TerminalToolConfig()
 

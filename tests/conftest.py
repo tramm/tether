@@ -17,8 +17,8 @@ from tools import (
     submit_result,
 )
 
-from tether import TerminalToolConfig, ToolRegistry
 from examples import APP_TOOLS
+from tether import TerminalToolConfig, ToolRegistry
 
 
 @pytest.fixture(autouse=True)

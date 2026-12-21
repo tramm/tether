@@ -251,9 +251,8 @@ def test_saving_through_a_stale_record_conflicts(tmp_path: Path):
 
 def test_lease_is_exclusive_per_run(tmp_path: Path):
     repo = FileEventRepository(str(tmp_path))
-    with repo.lease("1.0_a") as first:
-        with repo.lease("1.0_a") as second, repo.lease("1.0_b") as other_run:
-            assert first and not second and other_run
+    with repo.lease("1.0_a") as first, repo.lease("1.0_a") as second, repo.lease("1.0_b") as other_run:
+        assert first and not second and other_run
     with repo.lease("1.0_a") as again:
         assert again
 

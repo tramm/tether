@@ -37,7 +37,7 @@ class ModelHandler(Handler[CallModelAction]):
         except ApiError as api_error:
             # Retries are over (or never applied): the failure is a fact for
             # the log, and derive ends the run on it.
-            logger.error("model call failed: %s", api_error, exc_info=True)
+            logger.error("model call failed: %s", api_error, exc_info=True)  # noqa: G201 - the message keeps the error text
             action.result = api_error_result(api_error)
 
 

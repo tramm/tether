@@ -22,17 +22,17 @@ from .events import (
     ModelCallFinished,
     ModelCallStarted,
     ModelRequest,
-    Sent,
-    context_hash,
     OutcomeResolved,
-    ToolCallNotRun,
-    RunCancelled,
-    WaitExpired,
     RequestApprovalAction,
+    RunCancelled,
     RunStarted,
     RunToolAction,
+    Sent,
     ToolCallFinished,
+    ToolCallNotRun,
     ToolCallStarted,
+    WaitExpired,
+    context_hash,
 )
 from .logs import get_logger
 from .model import Model
@@ -42,15 +42,15 @@ from .state import (
     AwaitingInput,
     AwaitingResolution,
     BudgetExceeded,
+    Cancelled,
     Done,
     Failed,
+    Final,
     InputNeeded,
-    Cancelled,
     ModelCallPending,
     Refused,
     State,
     Terminal,
-    Final,
     ToolCallPending,
 )
 from .tool_registry import ToolCall, ToolRegistry, ToolResult, ToolResults
@@ -64,13 +64,13 @@ from .types import (
     Message,
     Named,
     PendingToolCall,
-    api_error_info,
     Role,
     StopReason,
     ToolCallPendingReason,
-    WaitKind,
-    Waiting,
     Usage,
+    Waiting,
+    WaitKind,
+    api_error_info,
 )
 from .utils import hash
 
@@ -569,15 +569,14 @@ class Agent:
                     case ToolCallPendingReason.approval_granted:
                         return ToolCallPending([tool_call.tool_call])
                     case ToolCallPendingReason.finished:
-                        if tool_call.is_terminal:
-                            if tool_call.result and not tool_call.result.is_error:
-                                answer = tool_call.result.model
-                                if answer:
-                                    if answer.outcome == "completed":
-                                        return Done(raw=answer.payload)
-                                    if answer.outcome == "needs_input":
-                                        return InputNeeded(answer.reason or "")
-                                    return Failed(answer.reason or "")
+                        if tool_call.is_terminal and tool_call.result and not tool_call.result.is_error:
+                            answer = tool_call.result.model
+                            if answer:
+                                if answer.outcome == "completed":
+                                    return Done(raw=answer.payload)
+                                if answer.outcome == "needs_input":
+                                    return InputNeeded(answer.reason or "")
+                                return Failed(answer.reason or "")
 
                         if index == len(pending_tool_calls) - 1:
                             return self._next_model_call(run_ctx)

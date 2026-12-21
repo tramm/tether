@@ -2,11 +2,24 @@
 
 from pathlib import Path
 
-from builders import make_agent_config, make_terminal_call, make_tool_call, make_tool_call_result
+from builders import (
+    make_agent_config,
+    make_terminal_call,
+    make_tool_call,
+    make_tool_call_result,
+)
 from fake_client import FakeResultModel
 from tools import get_weather
 
-from tether import Agent, AgentApp, AgentOutcome, ApprovalResult, DefaultToolset, Person, ToolRegistry
+from tether import (
+    Agent,
+    AgentApp,
+    AgentOutcome,
+    ApprovalResult,
+    DefaultToolset,
+    Person,
+    ToolRegistry,
+)
 from tether.event_repo import FileEventRepository
 from tether.tool_registry import TerminalToolConfig
 

@@ -18,10 +18,17 @@ from builders import (
     make_tool_call_result,
     make_toolset_with_approval_and_idempotency,
 )
-from log_builders import approval_granted, approval_requested, events_of, model_call_with_tools, write_run
+from log_builders import (
+    approval_granted,
+    approval_requested,
+    events_of,
+    model_call_with_tools,
+    write_run,
+)
 from tools import add_tool, get_weather
 
 from tether.agent import Agent
+from tether.config import AgentConfig
 from tether.errors import AgentError
 from tether.events import (
     Event,
@@ -35,7 +42,6 @@ from tether.events import (
 from tether.state import AwaitingResolution, Done, ToolCallPending
 from tether.tool_registry import TerminalToolConfig, ToolRegistry, ToolResult
 from tether.types import AgentOutcome, Result
-from tether.config import AgentConfig
 
 
 def scripted_agent(results: list[Result], registry: ToolRegistry, config: AgentConfig) -> Agent:

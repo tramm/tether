@@ -166,7 +166,7 @@ def test_approval_stall_and_resume_are_two_run_spans_for_one_run():
         )
     )
     call = make_tool_call(name="get_weather", arguments={"city": "Chennai"})
-    response, agent = run([make_tool_call_result(call)], registry=registry)
+    response, _agent = run([make_tool_call_result(call)], registry=registry)
     assert response.outcome == AgentOutcome.WAITING
 
     [request] = by_name("request_approval get_weather")

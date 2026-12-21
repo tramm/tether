@@ -36,6 +36,8 @@ reportUnusedFunction = "none"
 [tool.pytest.ini_options]
 # The examples are not part of the installed package; tests import them from here.
 pythonpath = ["."]
+# Live tests call model APIs and need keys; run them with -m slow.
+addopts = "-m 'not slow'"
 markers=[
     "slow: needs explicit api calls across network",
 ]

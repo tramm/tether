@@ -1,6 +1,9 @@
+# FastAPI registers the route handlers through decorators, so they are never called by name.
+# pyright: reportUnusedFunction=false
 import secrets
 from collections.abc import Mapping
 from pathlib import Path
+from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
@@ -84,7 +87,7 @@ def create_api(app: AgentApp, approver_tokens: Mapping[str, str] | None = None) 
     bearer = HTTPBearer(auto_error=False)
 
     def approver(
-        credentials: HTTPAuthorizationCredentials | None = Depends(bearer),
+        credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(bearer)],
     ) -> str:
         if credentials:
             for token, name in tokens.items():

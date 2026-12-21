@@ -87,7 +87,7 @@ class FileEventRepository(EventRepository):
         if not self.path.exists():
             try:
                 self.path.mkdir(parents=False)
-            except Exception as error:
+            except Exception as error:  # noqa: BLE001 - any failure to create the folder is a repository error
                 raise RepositoryError(str(error), id="")
         self.version = "1.0"
 
@@ -163,7 +163,7 @@ class FileEventRepository(EventRepository):
         """A per-run lock file under .leases/, held while the run executes."""
         leases = self.path / ".leases"
         leases.mkdir(exist_ok=True)
-        lock_file = open(leases / f"{run_id}.lock", "w")
+        lock_file = open(leases / f"{run_id}.lock", "w")  # noqa: SIM115 - held across the yield, closed below
         try:
             fcntl.flock(lock_file, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:

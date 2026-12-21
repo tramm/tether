@@ -6,8 +6,8 @@ run can stop, wait for a person, be inspected, cancelled, or resumed later by an
 process.
 
 This is a personal project, built to learn what an agent runtime decides on a
-developer's behalf before adopting one. It is not a maintained product: there are no
-releases, and interfaces change without notice.
+developer's behalf before adopting one. It is not a maintained product: there is no release process, and interfaces change
+without notice. Git tags exist only so that the eval harness can pin a version.
 
 ## The loop
 
@@ -108,7 +108,7 @@ Requires Python 3.12+ and [uv](https://docs.astral.sh/uv/).
 
 ```sh
 uv sync
-uv run pytest -m "not slow"          # offline; no network, no sleeps
+uv run pytest                        # offline (the live tests are marked slow and skipped); no network, no sleeps
 ```
 
 Credentials, for the examples and the live tests:
@@ -141,8 +141,8 @@ Run logs go to `./runs/` (git-ignored); finished runs move to `./runs/done/`.
 **Other checks:**
 
 ```sh
-uv run pytest tests/e2e -k CONVERSE                    # live, on Bedrock (marked slow)
-uv run pyright src                                     # 8 errors, all "not accessed" on FastAPI route handlers
+uv run pytest -m slow tests/e2e -k CONVERSE           # live, on Bedrock (needs AWS credentials)
+uv run pyright src                                     # type check (strict)
 PYTHONPATH=src:tests uv run python scripts/bench_derive.py   # derive and append time against log length
 ```
 

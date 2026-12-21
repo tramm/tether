@@ -25,25 +25,25 @@ from fake_client import FakeResultModel
 from log_builders import events_of, messages_sent, names_of, run_started
 from tools import add_tool, get_weather
 
-from tether.agent import Driver
 from tether._handlers import RequestApprovalHandler
+from tether.agent import Driver
 from tether.errors import AgentError, ApiError, ApiTransientError
 from tether.event_repo import FileEventRepository, RunRecord
 from tether.events import (
-    context_hash,
     Action,
     ApprovalRequestFinished,
     CallModelAction,
-    RequestApprovalAction,
-    RunToolAction,
-    no_result,
     ModelCallFinished,
     ModelCallStarted,
+    RequestApprovalAction,
     RunStarted,
+    RunToolAction,
     ToolCallFinished,
+    context_hash,
+    no_result,
 )
-from tether.tool_registry import TerminalToolConfig
 from tether.state import Done, Failed
+from tether.tool_registry import TerminalToolConfig
 from tether.types import AgentOutcome, Message, Named, StopReason
 
 TERMINAL = TerminalToolConfig()
@@ -211,7 +211,7 @@ def test_example_b_one_tool_then_terminal(run_dir: Path):
         "ToolCallFinished",
     ]
     finished = [e for e in events_of(run_dir, response.id) if isinstance(e, ToolCallFinished)]
-    assert [(e.result.raw, e.is_terminal) for e in finished][0] == ("2", False)
+    assert next((e.result.raw, e.is_terminal) for e in finished) == ("2", False)
     assert finished[1].is_terminal
 
 

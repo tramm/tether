@@ -6,6 +6,7 @@ from typing import Annotated, Literal, Protocol
 
 from pydantic import BaseModel, ConfigDict, Discriminator, TypeAdapter
 
+from .errors import AgentError
 from .model import Model
 from .tool_registry import (
     TerminalToolConfig,
@@ -15,7 +16,6 @@ from .tool_registry import (
     ToolResult,
     ToolResults,
 )
-from .errors import AgentError
 from .types import AssistantTurn, Context, Message, Named, Result, ToolChoice, WaitKind
 
 

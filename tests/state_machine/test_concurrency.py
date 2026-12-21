@@ -207,9 +207,8 @@ def test_agent_derives_again_after_a_conflict_and_finishes(run_dir: Path):
 def test_resume_refuses_a_run_held_elsewhere(run_dir: Path):
     run_id, _ = waiting_for_approval(run_dir)
     app = gated_app(run_dir)
-    with app.repo.lease(run_id):
-        with pytest.raises(RunBusy):
-            app.resume(run_id)
+    with app.repo.lease(run_id), pytest.raises(RunBusy):
+        app.resume(run_id)
     assert app.resume(run_id).outcome == AgentOutcome.WAITING
 
 

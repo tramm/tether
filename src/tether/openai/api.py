@@ -30,8 +30,8 @@ from ..errors import (
     ApiRateLimitError,
     ApiTransientError,
 )
-from ..model import Model, Provider
 from ..logs import capture_content, get_logger
+from ..model import Model, Provider
 from ..tool_registry import Tool, ToolResults, strict_schema
 from ..types import (
     ApiType,

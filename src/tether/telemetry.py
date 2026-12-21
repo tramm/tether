@@ -95,12 +95,11 @@ def configure(*, capture_content: bool = False) -> None:
 
 @contextmanager
 def run_span(run_id: str, resumed: bool) -> Generator[Span]:
-    with run_context(run_id):
-        with tracer.start_as_current_span(
-            "agent.run", attributes={RUN_ID: run_id, RUN_RESUMED: resumed}
-        ) as span:
-            logger.info("run %s", "resumed" if resumed else "started")
-            yield span
+    with run_context(run_id), tracer.start_as_current_span(
+        "agent.run", attributes={RUN_ID: run_id, RUN_RESUMED: resumed}
+    ) as span:
+        logger.info("run %s", "resumed" if resumed else "started")
+        yield span
 
 
 def record_run_end(span: Span, state: State, log: list[Event]) -> None:

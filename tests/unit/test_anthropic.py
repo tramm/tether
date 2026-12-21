@@ -290,9 +290,9 @@ def test_recorded_run_replays():
     the first assistant turn goes back unchanged, and usage sums the three input
     fields as the API reported them."""
     from conftest import load_fixture
+    from tools import get_weather
 
     from tether import TerminalToolConfig, ToolRegistry
-    from tools import get_weather
 
     fixture = load_fixture("single_tool_call_anthropic")
     registry = ToolRegistry()

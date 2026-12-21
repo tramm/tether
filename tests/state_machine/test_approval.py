@@ -25,9 +25,9 @@ from tools import get_horoscope, get_weather
 from tether import AgentApp, event_worker
 from tether.api.http import create_api
 from tether.approval_service import ApprovalResult, ApprovalService, ApproveAction
-from tether.event_repo import FileEventRepository
 from tether.approvals import Person
 from tether.errors import AgentError, ApiError
+from tether.event_repo import FileEventRepository
 from tether.events import (
     ApprovalDenied,
     ApprovalGranted,

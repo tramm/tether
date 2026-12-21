@@ -19,12 +19,15 @@ from builders import (
 from fake_client import FakeResultModel
 from opentelemetry import metrics
 from opentelemetry.sdk.metrics import Counter, Histogram, MeterProvider
-from opentelemetry.sdk.metrics.export import AggregationTemporality, InMemoryMetricReader
+from opentelemetry.sdk.metrics.export import (
+    AggregationTemporality,
+    InMemoryMetricReader,
+)
 from tools import add_tool, get_weather
 
 from tether import telemetry
-from tether.errors import ApiError
 from tether.approval_service import ApprovalService, ApproveAction
+from tether.errors import ApiError
 from tether.event_repo import FileEventRepository
 
 READER = InMemoryMetricReader(

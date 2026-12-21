@@ -17,9 +17,9 @@ from tools import (
 )
 
 from tether import TerminalToolConfig, ToolCall, ToolRegistry
+from tether.approvals import Group, Person
 from tether.errors import AgentError, ToolError
 from tether.events import RunToolAction
-from tether.approvals import Group, Person
 from tether.tool_registry import DefaultToolset, FunctionTool, ModelTool
 
 

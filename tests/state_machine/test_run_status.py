@@ -147,7 +147,7 @@ def test_http_run_status(run_dir: Path):
     body = TestClient(create_api(app)).get(f"/runs/{run_id}").json()
     assert (body["run_id"], body["state"], body["kind"]) == (run_id, "Done", "final")
     assert body["detail"] == {"result": "hello"}
-    assert [line["event"] for line in body["log"]][0] == "RunStarted"
+    assert next(line["event"] for line in body["log"]) == "RunStarted"
 
 
 def test_http_run_status_serialises_a_structured_result(run_dir: Path):
