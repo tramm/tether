@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pending Approvals</title>
+<style>
+  :root {
+    --bg: #f6f7f9; --panel: #ffffff; --text: #1d2330; --muted: #5d6676;
+    --border: #d9dde4; --accent: #2f6fdb; --ok: #1f8a4c; --bad: #c2382f;
+    --code: #f0f2f5;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14171c; --panel: #1c2027; --text: #e6e9ee; --muted: #9aa3b2;
+      --border: #2e343e; --accent: #6b9cf0; --ok: #4cc27f; --bad: #ef6b62;
+      --code: #232832;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 24px 16px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  form.who { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  input, textarea {
+    font: inherit; color: var(--text); background: var(--panel);
+    border: 1px solid var(--border); border-radius: 6px; padding: 7px 10px;
+  }
+  form.who input { flex: 1 1 220px; }
+  button {
+    font: inherit; border: 1px solid var(--border); border-radius: 6px;
+    padding: 7px 14px; background: var(--panel); color: var(--text); cursor: pointer;
+  }
+  button:disabled { opacity: 0.5; cursor: default; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.approve { border-color: var(--ok); color: var(--ok); }
+  button.deny { border-color: var(--bad); color: var(--bad); }
+  button.cancel { margin-left: auto; color: var(--muted, inherit); }
+  #status { min-height: 1.5em; color: var(--muted); margin: 0 0 12px; }
+  #status.error { color: var(--bad); }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 8px;
+    padding: 14px 16px; margin-bottom: 12px;
+  }
+  .card h2 { font-size: 16px; margin: 0 0 6px; }
+  .meta { color: var(--muted); font-size: 13px; margin-bottom: 8px; word-break: break-all; }
+  code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
+  pre {
+    background: var(--code); border-radius: 6px; padding: 8px 10px; margin: 0 0 10px;
+    overflow-x: auto; white-space: pre-wrap; word-break: break-word;
+  }
+  textarea { width: 100%; min-height: 56px; margin-bottom: 10px; resize: vertical; }
+  .actions { display: flex; gap: 8px; }
+  .empty { color: var(--muted); text-align: center; padding: 32px 0; }
+  h1.section { margin-top: 32px; }
+  .question { font-size: 16px; margin: 0 0 10px; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Pending approvals</h1>
+  <p class="sub">Tool calls waiting for you before an agent run can continue.</p>
+
+  <form class="who" id="who">
+    <input id="approver" name="approver" placeholder="Your approver name" autocomplete="username" required>
+    <input id="token" name="token" type="password" placeholder="Your approver token" autocomplete="current-password" required>
+    <button class="primary" type="submit">Show my approvals</button>
+  </form>
+  <p id="status" role="status"></p>
+  <div id="list"></div>
+
+  <h1 class="section">Questions waiting for an answer</h1>
+  <p class="sub">An agent asked, or a tool was interrupted mid-call, and the run is paused until someone answers.</p>
+  <div id="questions"></div>
+</main>
+
+<script>
+  // Lists with GET /approvals and answers with POST /runs/{id}/approvals, sending
+  // the approver's token; the answer's status says what was recorded.
+  const approverInput = document.getElementById("approver");
+  const tokenInput = document.getElementById("token");
+  const list = document.getElementById("list");
+  const questions = document.getElementById("questions");
+  const statusLine = document.getElementById("status");
+
+  function remember(name) {
+    try { localStorage.setItem("approver", name); } catch (e) {}
+  }
+  function recall() {
+    try { return localStorage.getItem("approver") || ""; } catch (e) { return ""; }
+  }
+  // The token is kept only for this tab.
+  function rememberToken(token) {
+    try { sessionStorage.setItem("approver-token", token); } catch (e) {}
+  }
+  function recallToken() {
+    try { return sessionStorage.getItem("approver-token") || ""; } catch (e) { return ""; }
+  }
+
+  const REFUSED = {
+    401: "Your token was not accepted.",
+    403: "You are not an approver for this request.",
+    404: "That run no longer exists.",
+    409: "This request is no longer waiting for an answer.",
+  };
+
+  function setStatus(text, isError) {
+    statusLine.textContent = text;
+    statusLine.className = isError ? "error" : "";
+  }
+
+  function el(tag, props, children) {
+    const node = document.createElement(tag);
+    Object.assign(node, props || {});
+    (children || []).forEach(child => node.append(child));
+    return node;
+  }
+
+  async function fetchPending(approver) {
+    const response = await fetch("/approvals?" + new URLSearchParams({ approver }));
+    if (!response.ok) throw new Error("Loading failed (" + response.status + ")");
+    return response.json();
+  }
+
+  function render(items) {
+    list.replaceChildren();
+    if (items.length === 0) {
+      list.append(el("p", { className: "empty", textContent: "Nothing is waiting for you." }));
+      return;
+    }
+    for (const item of items) {
+      const call = { id: item.tool_call_id, name: item.tool_name, arguments: item.arguments };
+      const asked = item.requested_at ? " · asked " + new Date(item.requested_at).toLocaleString() : "";
+      const comment = el("textarea", { placeholder: "Comment (optional)" });
+      const approve = el("button", { className: "approve", type: "button", textContent: "Approve" });
+      const deny = el("button", { className: "deny", type: "button", textContent: "Deny" });
+      const stop = el("button", { className: "cancel", type: "button", textContent: "Cancel run" });
+      approve.onclick = () => answer(item.run_id, call, true, comment.value, [approve, deny, stop]);
+      deny.onclick = () => answer(item.run_id, call, false, comment.value, [approve, deny, stop]);
+      stop.onclick = () => cancelRun(item.run_id, comment.value, [approve, deny, stop]);
+
+      list.append(el("section", { className: "card" }, [
+        el("h2", {}, [el("code", { textContent: call.name })]),
+        el("div", { className: "meta", textContent:
+          "Run " + item.run_id + " · call " + call.id + " · approvers: " + item.approvers.join(", ") + asked }),
+        el("pre", { textContent: JSON.stringify(call.arguments, null, 2) }),
+        comment,
+        el("div", { className: "actions" }, [approve, deny, stop]),
+      ]));
+    }
+  }
+
+  async function fetchQuestions() {
+    const response = await fetch("/runs/awaiting-input");
+    if (!response.ok) throw new Error("Loading questions failed (" + response.status + ")");
+    return response.json();
+  }
+
+  function renderQuestions(items) {
+    questions.replaceChildren();
+    if (items.length === 0) {
+      questions.append(el("p", { className: "empty", textContent: "No questions are waiting." }));
+      return;
+    }
+    for (const item of items) {
+      const resolving = item.waiting_for === "resolution";
+      const asked = resolving
+        ? "Interrupted mid-call: check whether " + item.tool_name + " ran. If it did, give its result; if it did not, run it now."
+        : item.arguments && typeof item.arguments.question === "string"
+          ? item.arguments.question
+          : JSON.stringify(item.arguments, null, 2);
+      const reply = el("textarea", {
+        placeholder: resolving ? "The tool's result (or a note, if it did not run)" : "Your answer" });
+      const send = el("button", { className: "primary", type: "button", textContent: "Send answer" });
+      const notRun = el("button", { type: "button", textContent: "It did not run: run it now" });
+      const stop = el("button", { className: "cancel", type: "button", textContent: "Cancel run" });
+      const buttons = resolving ? [send, notRun, stop] : [send, stop];
+      send.onclick = () => {
+        if (!reply.value.trim()) { setStatus("Write an answer first.", true); return; }
+        provide(item.run_id, { tool_call_id: item.tool_call_id, result: reply.value }, buttons);
+      };
+      notRun.onclick = () => {
+        if (!confirm("Run " + item.tool_name + " again? If it did run, it will act twice.")) return;
+        provide(item.run_id,
+          { tool_call_id: item.tool_call_id, did_not_run: true, comment: reply.value.trim() || null }, buttons);
+      };
+      stop.onclick = () => cancelRun(item.run_id, "", buttons);
+      questions.append(el("section", { className: "card" }, [
+        el("p", { className: "question", textContent: asked }),
+        el("div", { className: "meta", textContent:
+          "Run " + item.run_id + " · " + item.tool_name + " · call " + item.tool_call_id }),
+        ...(resolving ? [el("pre", { textContent: JSON.stringify(item.arguments, null, 2) })] : []),
+        reply,
+        el("div", { className: "actions" }, buttons),
+      ]));
+    }
+  }
+
+  // Posts one answer for a waiting call: a result, or did_not_run for an interrupted call.
+  async function provide(runId, body, buttons) {
+    buttons.forEach(b => b.disabled = true);
+    try {
+      const response = await fetch("/runs/" + encodeURIComponent(runId) + "/tool-results", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + tokenInput.value,
+        },
+        body: JSON.stringify(body),
+      });
+      if (!response.ok) {
+        throw new Error(REFUSED[response.status] || "Answer failed (" + response.status + ")");
+      }
+      setStatus((body.did_not_run ? "Will run again: run " : "Answer sent for run ") + runId + ".", false);
+      await load();
+    } catch (error) {
+      setStatus(error.message, true);
+      buttons.forEach(b => b.disabled = false);
+    }
+  }
+
+  // Stops the run for good; the comment, if any, is the reason.
+  async function cancelRun(runId, reason, buttons) {
+    if (!confirm("Cancel run " + runId + "? It cannot be resumed.")) return;
+    buttons.forEach(b => b.disabled = true);
+    try {
+      const response = await fetch("/runs/" + encodeURIComponent(runId) + "/cancel", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + tokenInput.value,
+        },
+        body: JSON.stringify({ reason: reason.trim() || null }),
+      });
+      if (!response.ok) {
+        const finished = response.status === 409 ? "This run has already finished." : null;
+        throw new Error(finished || REFUSED[response.status] || "Cancel failed (" + response.status + ")");
+      }
+      setStatus("Cancelled run " + runId + ".", false);
+      await load();
+    } catch (error) {
+      setStatus(error.message, true);
+      buttons.forEach(b => b.disabled = false);
+    }
+  }
+
+  async function load() {
+    const approver = approverInput.value.trim();
+    if (!approver) return;
+    remember(approver);
+    rememberToken(tokenInput.value);
+    try {
+      const items = await fetchPending(approver);
+      render(items);
+      renderQuestions(await fetchQuestions());
+      return items;
+    } catch (error) {
+      setStatus(error.message, true);
+      return null;
+    }
+  }
+
+  async function answer(runId, call, approved, comment, buttons) {
+    buttons.forEach(b => b.disabled = true);
+    try {
+      const response = await fetch("/runs/" + encodeURIComponent(runId) + "/approvals", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + tokenInput.value,
+        },
+        body: JSON.stringify({ tool_call_id: call.id, approved, comment }),
+      });
+      if (!response.ok) {
+        throw new Error(REFUSED[response.status] || "Answer failed (" + response.status + ")");
+      }
+      setStatus((approved ? "Approved " : "Denied ") + call.name + " for run " + runId + ".", false);
+      await load();
+    } catch (error) {
+      setStatus(error.message, true);
+      buttons.forEach(b => b.disabled = false);
+    }
+  }
+
+  document.getElementById("who").addEventListener("submit", event => {
+    event.preventDefault();
+    setStatus("", false);
+    load();
+  });
+
+  approverInput.value = recall();
+  tokenInput.value = recallToken();
+  if (approverInput.value) load();
+</script>
+</body>
+</html>

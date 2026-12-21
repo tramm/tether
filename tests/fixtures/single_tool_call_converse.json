@@ -1,0 +1,77 @@
+[
+  {
+    "ResponseMetadata": {
+      "RequestId": "58760257-a5b7-4a42-8a7d-b817ca6b8da1",
+      "HTTPStatusCode": 200,
+      "HTTPHeaders": {
+        "date": "Thu, 24 Sep 2026 11:52:38 GMT",
+        "content-type": "application/json",
+        "content-length": "487",
+        "connection": "keep-alive",
+        "x-amzn-requestid": "58760257-a5b7-4a42-8a7d-b817ca6b8da1"
+      },
+      "RetryAttempts": 0
+    },
+    "output": {
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "text": "<thinking> The user has provided their astrological sign as Sagittarius. I need to use the `get_horoscope` tool to retrieve today's horoscope for this sign. </thinking>\n"
+          },
+          {
+            "toolUse": {
+              "toolUseId": "tooluse_Xu4LhfmkD0Joo3zCbeLPog",
+              "name": "get_horoscope",
+              "input": {
+                "sign": "Sagittarius"
+              }
+            }
+          }
+        ]
+      }
+    },
+    "stopReason": "tool_use",
+    "usage": {
+      "inputTokens": 436,
+      "outputTokens": 58,
+      "totalTokens": 494
+    },
+    "metrics": {
+      "latencyMs": 935
+    }
+  },
+  {
+    "ResponseMetadata": {
+      "RequestId": "bbe318ee-59b3-4e70-bd31-fce926487ebe",
+      "HTTPStatusCode": 200,
+      "HTTPHeaders": {
+        "date": "Thu, 24 Sep 2026 11:52:39 GMT",
+        "content-type": "application/json",
+        "content-length": "301",
+        "connection": "keep-alive",
+        "x-amzn-requestid": "bbe318ee-59b3-4e70-bd31-fce926487ebe"
+      },
+      "RetryAttempts": 0
+    },
+    "output": {
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "text": "Your horoscope for today, as a Sagittarius, is: \"Next Tuesday you will befriend a baby otter.\""
+          }
+        ]
+      }
+    },
+    "stopReason": "end_turn",
+    "usage": {
+      "inputTokens": 537,
+      "outputTokens": 24,
+      "totalTokens": 561
+    },
+    "metrics": {
+      "latencyMs": 1168
+    }
+  }
+]

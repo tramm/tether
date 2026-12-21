@@ -1,0 +1,92 @@
+[
+  {
+    "id": "msg_011ChZ8mJ9cS7gzYn4aDpb4g",
+    "container": null,
+    "content": [
+      {
+        "id": "toolu_01P4HEQDtYJcXztTdnW1DZpU",
+        "caller": {
+          "type": "direct"
+        },
+        "input": {
+          "city": "Chennai"
+        },
+        "name": "get_weather",
+        "type": "tool_use"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 819
+      },
+      "cache_creation_input_tokens": 819,
+      "cache_read_input_tokens": 0,
+      "inference_geo": "global",
+      "input_tokens": 4,
+      "output_tokens": 51,
+      "output_tokens_details": {
+        "thinking_tokens": 0
+      },
+      "server_tool_use": null,
+      "service_tier": "standard",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  },
+  {
+    "id": "msg_011ChZ8mMW1xmX2Lw2FBq9WU",
+    "container": null,
+    "content": [
+      {
+        "signature": "CAQS3QYKEAgUGAI4AUIIdGhpbmtpbmcSDAYPGJuglJtjprV3RhoMyMly3mB5tg4LQsQrIjCSbi0z0aWI2J4+5eVbmNzwAEwLmHdKXKZGkZEC/3fZKybyp1CmlnZu1XZpErdzgWoq+gV49fokaZbnrhO31a+pGq+xbyJULWKwE0gS9XCJfzlfCFc0Ck9XBCpWP2D40UpLcwCOuReKQ836HkeDEV339s+oDBQiMFR8jsKuqCAHCjnekRWpxOaH09B5IK7Oc3iTw4Y2gbtsXHGzYzX64bysDl6lYKD2gSDzYRjiYGbj0jOJBt9nlCzXLr2+wxDd0No+St+NP9PQ3vlnxv9c/RaANi3Vt/wcdDuDLCyjMVb1OJ40zF9mtXt89S+lar31GxgB39Yr6+3CZCqe4qyV0hryljs765lV7mi1CT2bnhu9PpAN673u7Cjd/WjRfpSu91Xe0ToDVB/fZCScTlfxH8uqJ6sp1x15iXRaoDw4rYd5gAodXGiyiSnPEPjYLStUN5oBH8wbVVS4+tDoO2EpRDh+YbRZq4FhA0Zzh+7xFpw5cIxW5TGP0ShRA69aGk6OsU5h0z6TD9Gt0F0N5uWlTj0eKPOTYb4AjyzGO6Q6WrB8fSrQY/ESoDnYoMHa63XHgVeZImYJIslVtGGSWZeW15EKexFtu+WfqGPZyEd5MeQDlHQ/YIEuREc34UAyenKvH5vbiSudRvSpW5YP+/zg0w0W3sD/9eJjtCfRq/S8yo+L7M+pUlZsJQL7hfTNGjG6iXmP+DQjhHbgAageg7pd+/CbwYgOun1T5pg2X9kwAL1/o+Gdmllwt3ieLW6ggEv+Zb4ttF9v7U4F/OJdngPWKW+fYJIaJua6Ba/+zDLkZRXCAGl+B8hvf2co8Xiln2sWCNKxJbEjITWYocL8TE+6RnfT6fsIuJdBtLcTSnXwhXMTFeepegoyu1KsJlzpC+NuGL96q2h0pV0DDNl73VWQTRCxenySx5JDNW1fQDHtOfgCWqHIAkjsLLN5Pcivslpm7QbEmOK+8bphrFgCrffyabNFfVtCQOA/qzIuM21F+jh6r1cRFD2fdocJqjIEXkYB+3p+y4SF3tQfEetiRtjNXmNZeUuR3ICTrADhSeJh+L9vJyl29UWnOVbMXcSET00YAQ==",
+        "thinking": "",
+        "type": "thinking"
+      },
+      {
+        "id": "toolu_01EbBgXQts7FLnz1bUmZDPab",
+        "caller": {
+          "type": "direct"
+        },
+        "input": {
+          "outcome": "completed",
+          "payload": {
+            "answer": "It's windy in Chennai. The forecast didn't include temperature or rain details."
+          }
+        },
+        "name": "submit_result",
+        "type": "tool_use"
+      }
+    ],
+    "model": "claude-haiku-5-5",
+    "role": "assistant",
+    "stop_details": null,
+    "stop_reason": "tool_use",
+    "stop_sequence": null,
+    "type": "message",
+    "usage": {
+      "cache_creation": {
+        "ephemeral_1h_input_tokens": 0,
+        "ephemeral_5m_input_tokens": 69
+      },
+      "cache_creation_input_tokens": 69,
+      "cache_read_input_tokens": 819,
+      "inference_geo": "global",
+      "input_tokens": 2,
+      "output_tokens": 176,
+      "output_tokens_details": {
+        "thinking_tokens": 70
+      },
+      "server_tool_use": null,
+      "service_tier": "standard",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+]

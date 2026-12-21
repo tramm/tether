@@ -1,0 +1,151 @@
+[
+    {
+        "id": "chatcmpl-EG8eJLnV0N1k1LTM2LbSo67NVHsAU",
+        "choices": [
+            {
+                "finish_reason": "tool_calls",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                    "content": null,
+                    "refusal": null,
+                    "role": "assistant",
+                    "annotations": [],
+                    "audio": null,
+                    "function_call": null,
+                    "tool_calls": [
+                        {
+                            "id": "call_sI2uAtOiSbdT8ECJiv9Vt4DW",
+                            "function": {
+                                "arguments": "{\"category\":\"SaaS\"}",
+                                "name": "list_vendors"
+                            },
+                            "type": "function"
+                        }
+                    ]
+                }
+            }
+        ],
+        "created": 1787515203,
+        "model": "gpt-5.6-sol",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": "default",
+        "system_fingerprint": null,
+        "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 296,
+            "total_tokens": 316,
+            "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+            },
+            "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+            }
+        }
+    },
+    {
+        "id": "chatcmpl-EG8eMbUWbG9TC4aEIQYWqHbGAcgaQ",
+        "choices": [
+            {
+                "finish_reason": "tool_calls",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                    "content": null,
+                    "refusal": null,
+                    "role": "assistant",
+                    "annotations": [],
+                    "audio": null,
+                    "function_call": null,
+                    "tool_calls": [
+                        {
+                            "id": "call_BRNxYdamaM8LXiarUyWtUwdj",
+                            "function": {
+                                "arguments": "{\"vendor_id\": 1}",
+                                "name": "get_vendor_record"
+                            },
+                            "type": "function"
+                        },
+                        {
+                            "id": "call_m9BJn7swhipv2CdXTW67P2dd",
+                            "function": {
+                                "arguments": "{\"vendor_id\": 1}",
+                                "name": "get_contract"
+                            },
+                            "type": "function"
+                        }
+                    ]
+                }
+            }
+        ],
+        "created": 1787515206,
+        "model": "gpt-5.6-sol",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": "default",
+        "system_fingerprint": null,
+        "usage": {
+            "completion_tokens": 50,
+            "prompt_tokens": 336,
+            "total_tokens": 386,
+            "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+            },
+            "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+            }
+        }
+    },
+    {
+        "id": "chatcmpl-EG8eOng1gzvad5NqfOe2cJz6iBIuw",
+        "choices": [
+            {
+                "finish_reason": "stop",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                    "content": "I couldn\u2019t set any reminders. The only SaaS vendor found, **Ram Enterprises Inc.**, has a contract starting **October 25, 2025** for **12 months**, but the available contract data doesn\u2019t confirm that it is active or auto-renews.",
+                    "refusal": null,
+                    "role": "assistant",
+                    "annotations": [],
+                    "audio": null,
+                    "function_call": null,
+                    "tool_calls": null
+                }
+            }
+        ],
+        "created": 1787515208,
+        "model": "gpt-5.6-sol",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": "default",
+        "system_fingerprint": null,
+        "usage": {
+            "completion_tokens": 58,
+            "prompt_tokens": 438,
+            "total_tokens": 496,
+            "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+            },
+            "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+            }
+        }
+    }
+]

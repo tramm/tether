@@ -1,0 +1,626 @@
+[
+    {
+        "id": "resp_0e008c53f3a14987006a8b512c0eb087d2aaf9eb9799749315",
+        "created_at": 1787515180.0,
+        "error": null,
+        "incomplete_details": null,
+        "instructions": null,
+        "metadata": {},
+        "model": "gpt-5.6-sol",
+        "object": "response",
+        "output": [
+            {
+                "id": "rs_0e008c53f3a14987006a8b512dc51887d29fec37b53b82bf18",
+                "summary": [],
+                "type": "reasoning",
+                "content": [],
+                "encrypted_content": "gAAAAABqi1EvEVO3ckQja3sKICA264bW1v9R5ymzDlB_Bc2vgyza24SP7Ei-3uiN028MPMcGs_cfXDxrmG5kFXo7bNoQdSHGgemTouabzkHu54557oj2fqHEyiVWCYoz8UovaS1zQhjLfpJawlNdDRUTEqFImC_U_0gMu2ZL30wraUhk-r6rRNKBTqm_m6KkCEBEIiS0qIw2TAsOmB7vNVVSr0pNLH5kcuww1DtU4F6H7h7JE2s8xaEabey6zhAudyyqyU8S8vmEYJewxgst_LTQDRNhbz-8ROQIx2R4QI7aSxVlzu6IedSeSQUYtmq8TaQX6lBaPjIM6p1tEqsVpDb_c_6fFXdxfreusucYlpJE0VYHbso-fd1Gja3PtVbyIHB8v5nooTSV3HCLZy7zP8CuD9wkcEKMCdhWy3YLhfbE4bzQHRMJL8nmEcJVlLhNbk3FrSoR7YT6qXqfxhsW-8K88aGPiNc104_6vTucC4szZLPcvwjAASVrKgQ5bChyoxBurlrDnk9w5Qwr0sV8vUbJfKfa0N25_DLTLe-fCB7QAfDBnHgC4BaYesMjm47OF5vKdKs8faHOTfhSu2KbT9z6xHyCfo84pQ3MkSDyCNGQmR_7pofF6XXKZ4_bxQxpzvibrOHiuoYbWYyf4Ebn66IOsVM5jWn9gjHLyKddSogEykCbgOhjCzvQvzax3B5e3-VMxOsMqpBCsEcKdKrBfG8FL0Mbg2S0CapGh1ToYVoR2yc3xuikQHvq4YgvDC54j_Cfu_MxsmXifFdgtosrUlNI34fWehi4MIA7-Fzla7GSNXArWcZP98VekSdeecRJIClboJjMo6oWRg0G3_bu4PY_-KB9U53d2f_6fz0THtK1vGKsQmzwYnqHIHlmekSxPRwaHcAqLdICpf3HxBxh8_qKZpitsB38Y0ZSWx0ycUcT3GXsGVVdtMdAbU5axdOBk0B0-iuBAa9y93Lb3NR799lpalOUWXgMX1rJCnSWozEW4iQ1K77GQiyhJNvapNVU6uvU4GOu17EN1GeMX5Ag2olrAEx1TIuSwhmVe9I63mcqfDcNJ-HLHp7fy269iHJWb9zZVezXA-_HLCZlH2aw0QOEGd0Ham_caKRyShyeeiVtq36R2F_zU0QEZ0NJ-PfbliNyTJrC-oXHzUcYTt1h3jBSDByDSAN8cHrHb-WsO0eXMAfPCQzIPwVmEfxgrfTIAjBrzMZw2WgqZsrjBW7Loz2SYtLuzIEHwefF0SpK92xRQ8Vu9vP57nvQyS-aJ9CBZUskbD-7L_dmfTKIbWUeVC_L-sCQy4QtJL_J7ZeGlRLc5xKpt6I9XZ9rp4vo7MwV8b8T8Xdb8_2Wk4dwLX-kCBO1_oVNHt1x_f5W7rbHgPZnc9wv0W_QAMf4ElQA_ocE7LaolK-k9rzYgIE4M9CyjQ7ostXm2D7SLVzADDUX8XkbXkzSKY-Gw0MOcdPXpJWEQQUDyMiV8QLQ9-lksTnXgnABjQ7uhG1L3O_9TBhuCW2djvwol_ks8EI=",
+                "status": null
+            },
+            {
+                "arguments": "{\"category\":\"SaaS\"}",
+                "call_id": "call_y6ugv8gBhwMxIgrJyjRafMfL",
+                "name": "list_vendors",
+                "type": "function_call",
+                "id": "fc_0e008c53f3a14987006a8b512ee84c87d2beda6482ffbdca92",
+                "caller": null,
+                "namespace": null,
+                "status": "completed"
+            }
+        ],
+        "parallel_tool_calls": true,
+        "temperature": 1.0,
+        "tool_choice": "auto",
+        "tools": [
+            {
+                "name": "list_vendors",
+                "parameters": {
+                    "properties": {
+                        "category": {
+                            "description": "category of the purchase items",
+                            "title": "Category",
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "category"
+                    ],
+                    "type": "object"
+                },
+                "strict": false,
+                "type": "function",
+                "allowed_callers": null,
+                "defer_loading": null,
+                "description": "Get a list of vendors for this category of purchase",
+                "output_schema": null
+            },
+            {
+                "name": "get_vendor_record",
+                "parameters": {
+                    "properties": {
+                        "vendor_id": {
+                            "description": "vendor id",
+                            "title": "Vendor Id",
+                            "type": "integer"
+                        }
+                    },
+                    "required": [
+                        "vendor_id"
+                    ],
+                    "type": "object"
+                },
+                "strict": false,
+                "type": "function",
+                "allowed_callers": null,
+                "defer_loading": null,
+                "description": "Get vendor db record based on the vendor id.",
+                "output_schema": null
+            },
+            {
+                "name": "get_contract",
+                "parameters": {
+                    "properties": {
+                        "vendor_id": {
+                            "description": "vendor id",
+                            "title": "Vendor Id",
+                            "type": "integer"
+                        }
+                    },
+                    "required": [
+                        "vendor_id"
+                    ],
+                    "type": "object"
+                },
+                "strict": false,
+                "type": "function",
+                "allowed_callers": null,
+                "defer_loading": null,
+                "description": "Get vendor contract based on the vendor id.",
+                "output_schema": null
+            },
+            {
+                "name": "schedule_reminder",
+                "parameters": {
+                    "properties": {
+                        "vendor_id": {
+                            "description": "vendor id",
+                            "title": "Vendor Id",
+                            "type": "integer"
+                        },
+                        "reminder_date": {
+                            "description": "date for reminder",
+                            "format": "date-time",
+                            "title": "Reminder Date",
+                            "type": "string"
+                        },
+                        "note": {
+                            "description": "Note on the reminder",
+                            "title": "Note",
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "vendor_id",
+                        "reminder_date",
+                        "note"
+                    ],
+                    "type": "object"
+                },
+                "strict": false,
+                "type": "function",
+                "allowed_callers": null,
+                "defer_loading": null,
+                "description": "Get vendor contract based on the vendor id.",
+                "output_schema": null
+            }
+        ],
+        "top_p": 0.98,
+        "background": false,
+        "completed_at": 1787515183.0,
+        "conversation": null,
+        "max_output_tokens": 1000,
+        "max_tool_calls": null,
+        "moderation": null,
+        "previous_response_id": null,
+        "prompt": null,
+        "prompt_cache_key": null,
+        "prompt_cache_options": null,
+        "prompt_cache_retention": "24h",
+        "reasoning": {
+            "context": "all_turns",
+            "effort": "medium",
+            "generate_summary": null,
+            "mode": "standard",
+            "summary": null
+        },
+        "safety_identifier": null,
+        "service_tier": "default",
+        "status": "completed",
+        "text": {
+            "format": {
+                "type": "text"
+            },
+            "verbosity": "medium"
+        },
+        "top_logprobs": 0,
+        "truncation": "disabled",
+        "usage": {
+            "input_tokens": 214,
+            "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+            },
+            "output_tokens": 84,
+            "output_tokens_details": {
+                "reasoning_tokens": 61
+            },
+            "total_tokens": 298
+        },
+        "user": null,
+        "billing": {
+            "payer": "openai"
+        },
+        "frequency_penalty": 0.0,
+        "presence_penalty": 0.0,
+        "store": true,
+        "tool_usage": {
+            "image_gen": {
+                "input_tokens": 0,
+                "input_tokens_details": {
+                    "image_tokens": 0,
+                    "text_tokens": 0
+                },
+                "output_tokens": 0,
+                "output_tokens_details": {
+                    "image_tokens": 0,
+                    "text_tokens": 0
+                },
+                "total_tokens": 0
+            },
+            "web_search": {
+                "num_requests": 0
+            }
+        }
+    },
+    {
+        "id": "resp_0e008c53f3a14987006a8b512fa07487d2995c7094c5f4f780",
+        "created_at": 1787515183.0,
+        "error": null,
+        "incomplete_details": null,
+        "instructions": null,
+        "metadata": {},
+        "model": "gpt-5.6-sol",
+        "object": "response",
+        "output": [
+            {
+                "id": "rs_0e008c53f3a14987006a8b5130e9a487d2963bb117501ec2b0",
+                "summary": [],
+                "type": "reasoning",
+                "content": [],
+                "encrypted_content": "gAAAAABqi1ExOyDNdqYxzTv3_2L5K5swnr5BHEl_G8WqZVGXyTYUwFx8lu7mOPAoRT8iti3RUxfDrltTD3wtR7MP1kuOV5unTdPwIweM6UCueuPI5yLNCDnb9dv-38oYHpadveZFhjTOz1BeaGdtxCCQ-9zfHr23Euq3R12nXPNkB_4uDxtq_78FvMgPK7sB6JxsUl0_1EIJWCV8JbWoJSc0J0juxeKhMOhr7JX2hpq93g-rhxPXfg_TClaxQfMqXxnIffPHQj16L1woKJgVyFyinaGK4zcOrarC4VmsI9dLpsKEIP9aR-hvpNOUHFdpaNo-A1zvW5nb7AWu6eBD2kWEuAPsBTn99EHmpxzDO_wB36tonLWtXswsyE62ISAkkdg4cJaWh9cJEyeJ1ayDYhFg6GVO9cKi3_4fhsnb6fmIWL920uywGw1aNSR1bcIAsLhc5DIe1D3S8Slfet-gzK18tzGreSjzUoP1apJ2MjbKIhjIxdz0KHq7yUm0mPvzRXCU8HapIX0Qf816D9On3FAJ_nYHY5OmP8c-fLW9WvD7FM7wDUgO5szp2iFBE8brXTtRxsEWd7Xgm-r7UQo3V0UFxykVggcnbc7zmpV1XmpzxzIyu13vYCDzeGypy_IBUFk20sO5pam6dSJcetyz9-Rk1OrbxlLrzS_CmlHswSaKmX2RkQIL4hnXAj5ff0GF5kfISSR2bKt-TfCRdFoKMViKoAKJOIiOC2lfE5ojWMnGVYIHNOfuMhSFw7TC7icbNh4nPxsxw3K3DmXWvfWFiDsB0uO2bxnNbxEQAK2-aeAt6h5-s979WmTrdq1wsRUONIqx1A5F-xvwrJo6k9sHXgcwWOhTsfJWmFZJwHoGIP49bEVeUi6mFB36m84rkjVUJ5RwzFUXBhG-OfjTNYSI76CzD9IC5Ez0OeU38P3kHCWLb1fCod1IO-IFK4YK4R3-Z-90GXXiGDCfhJhDkTi9Os3DHxnzZAXEJKt8y6EJWZbX3LhhSpO6FoXT6LowyMSsQmxD4Dr2YHY1lyXkKYQ_HtAX_VNd9KcE8CprV6dlIivdgmCsnecsktXMhJ8MtwiVlWJMOiCF_-2eyIiRJmwGIpQXp_zFOsn1Po0XPRPtkEnH3LcXeuhX_3p0t9APB-zmDBQEs_i8qH6daOK3C84pcoQo5LjiuoWmf1p44JyNGQRN4ZKCeyt6YhLipw0Hdl0ZPulm72Auhwg5uG5ExS4vYYqulwk9IjP9cA==",
+                "status": null
+            },
+            {
+                "arguments": "{\"vendor_id\":1}",
+                "call_id": "call_RlIYAVFTNdVNPqgFnavCopbX",
+                "name": "get_vendor_record",
+                "type": "function_call",
+                "id": "fc_0e008c53f3a14987006a8b513174dc87d2bf4953ef666b1166",
+                "caller": null,
+                "namespace": null,
+                "status": "completed"
+            },
+            {
+                "arguments": "{\"vendor_id\":1}",
+                "call_id": "call_POBLbytTE1gdq8MU53Eqcis6",
+                "name": "get_contract",
+                "type": "function_call",
+                "id": "fc_0e008c53f3a14987006a8b513174f087d2baddd17d19b8b0a0",
+                "caller": null,
+                "namespace": null,
+                "status": "completed"
+            }
+        ],
+        "parallel_tool_calls": true,
+        "temperature": 1.0,
+        "tool_choice": "auto",
+        "tools": [
+            {
+                "name": "list_vendors",
+                "parameters": {
+                    "properties": {
+                        "category": {
+                            "description": "category of the purchase items",
+                            "title": "Category",
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "category"
+                    ],
+                    "type": "object"
+                },
+                "strict": false,
+                "type": "function",
+                "allowed_callers": null,
+                "defer_loading": null,
+                "description": "Get a list of vendors for this category of purchase",
+                "output_schema": null
+            },
+            {
+                "name": "get_vendor_record",
+                "parameters": {
+                    "properties": {
+                        "vendor_id": {
+                            "description": "vendor id",
+                            "title": "Vendor Id",
+                            "type": "integer"
+                        }
+                    },
+                    "required": [
+                        "vendor_id"
+                    ],
+                    "type": "object"
+                },
+                "strict": false,
+                "type": "function",
+                "allowed_callers": null,
+                "defer_loading": null,
+                "description": "Get vendor db record based on the vendor id.",
+                "output_schema": null
+            },
+            {
+                "name": "get_contract",
+                "parameters": {
+                    "properties": {
+                        "vendor_id": {
+                            "description": "vendor id",
+                            "title": "Vendor Id",
+                            "type": "integer"
+                        }
+                    },
+                    "required": [
+                        "vendor_id"
+                    ],
+                    "type": "object"
+                },
+                "strict": false,
+                "type": "function",
+                "allowed_callers": null,
+                "defer_loading": null,
+                "description": "Get vendor contract based on the vendor id.",
+                "output_schema": null
+            },
+            {
+                "name": "schedule_reminder",
+                "parameters": {
+                    "properties": {
+                        "vendor_id": {
+                            "description": "vendor id",
+                            "title": "Vendor Id",
+                            "type": "integer"
+                        },
+                        "reminder_date": {
+                            "description": "date for reminder",
+                            "format": "date-time",
+                            "title": "Reminder Date",
+                            "type": "string"
+                        },
+                        "note": {
+                            "description": "Note on the reminder",
+                            "title": "Note",
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "vendor_id",
+                        "reminder_date",
+                        "note"
+                    ],
+                    "type": "object"
+                },
+                "strict": false,
+                "type": "function",
+                "allowed_callers": null,
+                "defer_loading": null,
+                "description": "Get vendor contract based on the vendor id.",
+                "output_schema": null
+            }
+        ],
+        "top_p": 0.98,
+        "background": false,
+        "completed_at": 1787515185.0,
+        "conversation": null,
+        "max_output_tokens": 1000,
+        "max_tool_calls": null,
+        "moderation": null,
+        "previous_response_id": null,
+        "prompt": null,
+        "prompt_cache_key": null,
+        "prompt_cache_options": null,
+        "prompt_cache_retention": "24h",
+        "reasoning": {
+            "context": "all_turns",
+            "effort": "medium",
+            "generate_summary": null,
+            "mode": "standard",
+            "summary": null
+        },
+        "safety_identifier": null,
+        "service_tier": "default",
+        "status": "completed",
+        "text": {
+            "format": {
+                "type": "text"
+            },
+            "verbosity": "medium"
+        },
+        "top_logprobs": 0,
+        "truncation": "disabled",
+        "usage": {
+            "input_tokens": 318,
+            "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+            },
+            "output_tokens": 63,
+            "output_tokens_details": {
+                "reasoning_tokens": 10
+            },
+            "total_tokens": 381
+        },
+        "user": null,
+        "billing": {
+            "payer": "openai"
+        },
+        "frequency_penalty": 0.0,
+        "presence_penalty": 0.0,
+        "store": true,
+        "tool_usage": {
+            "image_gen": {
+                "input_tokens": 0,
+                "input_tokens_details": {
+                    "image_tokens": 0,
+                    "text_tokens": 0
+                },
+                "output_tokens": 0,
+                "output_tokens_details": {
+                    "image_tokens": 0,
+                    "text_tokens": 0
+                },
+                "total_tokens": 0
+            },
+            "web_search": {
+                "num_requests": 0
+            }
+        }
+    },
+    {
+        "id": "resp_0e008c53f3a14987006a8b51320ee887d2a2453ca00f29b958",
+        "created_at": 1787515186.0,
+        "error": null,
+        "incomplete_details": null,
+        "instructions": null,
+        "metadata": {},
+        "model": "gpt-5.6-sol",
+        "object": "response",
+        "output": [
+            {
+                "id": "rs_0e008c53f3a14987006a8b5132d9d887d2adde5f7e8a0171b8",
+                "summary": [],
+                "type": "reasoning",
+                "content": [],
+                "encrypted_content": "gAAAAABqi1E4nRYaY_m_SHI_2eS4oM97UDPguVqJzUD2uwBhZcZTbO1tzcfHpU0eh80mDxUTp_O1zEs6TUBVEKKtVQ7V0KcV70ohxgAwE5FUsi48WMSUjA6OneewwoQqcUVW0N3gduHGiEEyQf8OuE71fe1zbXMlWoJVCNcTJZir30rcvNDZxDJ7dXFTZfOZmP2f_hn1l5lJfiTiKKnJwUtTQlWxLmWGzYLv0su8E0OW8iiCmC-D7bSlZ34hLVEZs5uPRdwM42bUtHgsfB7UThlWI0HHmKXoHFJqBtLpJ-PGlAvMDUXeBYmZJ4eArhVdOb1HJY74dB9q8pv_HZ6bXpN2JZ1x0-javgq0ommNzTCuTmI6TSufaI_zFog4uvo3mTuG_LHAHlu7hUXhFKx9losZvrib0BExnWtcr4bIL54HJ2jDYdSnsf051uxn1SqP3UBRqcOm7DOp1CHAkEuIzqzl111CYox7bz6jSyB7Q-q4R95Pgz6RAAISRDaTU2WZWD2O9qAnKqdO9blVriH_j0MinGwYZVJNdfM_adBeoTUUUJHS9mYS2ER91-WQ3zOgPRnOMUqrr-EOmqE7EZFxXV5jeBpszv1wX7kSzpmIht33qnpe5hgr2jUHzhtJltMeL97jqU_HhLLlUegbHDyAO8lZMECO09_gOu68jBtPIOf8OashJtnHshM14_icBq6CaAM6Z4HUtW9IguwYzEEl4kbSfSF-FNkdtZ2abAEWf89pMnXMcvCyl474om3KvtAv9zmEbGqtxcnqI-qON1Gx37vIOMJbOv8cGKl2xtbGYWgMC-GdBtPPAYieMCOuVm1t8EqOvP4yoQEMbbzbA_3hiX90kB4hLqY9KIXLPzhfm8di81avaAQmputDwY7IBasCRT9X7eBOUmENJgCdaL6i_nGMf4acEO7c93b8bfsm1-wt3NP0nEr436RuYR7AbRvSdzQNPhMde92HHFjvguJ2hPws_87DVAKrK6ef0482Xc2UOHcNUZ1XOfTc0afssXwnTc4A2HgFXptJXARo1ug-HW4xu4zj-8MhtLoUQ5PrqDpY0nxFTFuedFu-fSqT8iFOuTSyUDRC5gS59MmvTHL7yuogM9kZHS709gJDrhA8BAQz3m3hwU8eYlxWoHPBh19fUulARMTqkxjL01KD8lHiAtjfaEPq0z3008nl-UHpO0tkd2XQO5X0_JI-h8ocrJGTZ2BiNee61DZHeCFX3F_rCVXBQYZjmgJRPZYw_OeTQqm4oKa8zmQAl-JRcJ8ZHJlES9fRa4ZUGePQ_i3dN7COwA7P2In-TdTcxaIagHyp3L6EDxbVIAvs6zXyUHKs65DfLnw5Gizq-1-4apS23A9wRmUPUvc3f2ZXLPl2Atjx1fwLESD_31Byl7Fl2Tgf-qFRDiym8Wjk0qUYixKZLWGNo85KwLXsOS23ytwvqKpB0Lr3zp2fXdvdX0WdinWlM0g_T4L5jWC2L3hLN4htDS6C-SHEGCUzRbCwe1jAB6DJWmMONAgclvrmg5kQ7fard3p2Eg4GkhFG-M8R8FYKVcXCbHYV5FHgA5oDN79Gms9armiuzmCk4fzWMHsZnsyb9lbszSSJGwURqbbTuusSGEgRkX2JGYr3h7jlB6t1Oijm-tYJ6kM1Mi18DQWUGMPa-7Yy3HZspgLbTPwt8poroQ2X2-NcFKOGrKjLJW1uE-JNZFRGsA8ZY7J0ejXDE9pbQ0lBpI4jj1egENbvYWdIoaCZg7aQgcRgA-u43BohE0ubCKSRh5OBa5lP6SDqKuKenNhRzsFq924ur5F1RhmGEbKTXbv9pnmfZwJhIRyHjv9c1eJBGBM8QUsZ6MRKe5qmWgOzC94Brq1YmGL-qWPjtbPBVOmxKqr_nB_IOpBa8T7BmFAgB92rdb5spkPsH-8tV4Qi9ZVdVivlcNTBQG1ERICRaB90CjjJheXHgMTn9dyRqwifeQvRFkcA7rDnGwYzAO5kaOmLtqF5qxSKQgGlDg8QrGdWOyXL-Tyeshlr6DAUyQHS9nRA1uM3vpxUMq8XRkJWEKskhIv0ceprCZL81Nc-NRZq09lk9hfF8r6Fh9ykO4pBckym8VVhIzFPRdrJRY4uMF7U-fe60jYEaH4xQb-UQFU9oeVghdM6xvWl8RFV9M6fbHmtsbTJqghXvAQioFRJXTAXa27M4NVJdWstRPPaM71jl3BHuNt5CssASxqdpNYkju4kQua_KdDsL-NwMXqevS7HWZFg497EnaVKXoX5Qe-j9IB5tf91NNbLpNrFVtLTzSE8jPLzfoz-VVp4RNSUsjrf1PV-aVwtSTyxgcm3aY7JCAuz1-reXygRQfEvv5iL9VkS180lzjSCgyE8scCX8F6o04YkBVhyyitNv77T_friesZ8cZN5I0Cwfj4ncxvrdhGAmALPAB_qa8HVVa8SkUEKyRBBGmH-8TVS49oEkpeuMITlNxA7shdgy77VZ-gJI550YHu4h647gpTlaNSukaDT8MlUaXyfBidrtejstOvy3Gj9jdZiT8JUubsKCE7K_d1wAa4wikyLOmBywuYNYTHll3KJdDTyBneWWIwi54iYR0lXLNYiId59LVeEvYKQmh5S-bm7GvciEUHTFseFlLm_LketI5HMGTcz4g4D4irKd3b44mxzNSNIZ2CuKNfvgjQVcQ2CpcI9EJaumOVc00v5qK49FwiSVmFZH18bs8iOpJ1-m8UMpWc-al83t_Xi-Zj_gh-0L5VGlWo2W28DuqeXAlCiuxD5uTGU9sosT7IAs8GToZGiGPoiTwvTUxYmGOwmFyybiXp833vdE1jkqkheorNsmTOYrwQ7shugSybMqkicLIyyfrA2x6mbZBQEnhyXmqzwemNw6eAlcbgB1vT8sJbwseZ0e5a7eMFQFu8y1PW7bhL-ZZf3Z7fd5n34d5FKxP5ANCcD6iTs1qTZsbWwP-HngLjBPyIdlpj5kWWLd4LFwN6rDNtykV5jWWYa1GZ0cZ0UWIB8e56htQ09PU6ca_bl4teYsGOsdxNU0rval4jT7dWQ6T_xwGaWPM4VHFH-m1buC-Q3B4yW8i6X-t4BmP-QymJFPYWcQfw4hM9nY3_Ly4qk_sPG71jXhz61PBEOwuEnC0Vlkv6McdP0AI61PkmLNJD9kokjR48DtEVtsWx7r-OLJi1DL065uF2EbldhStprvNGoemWd6LFCJ2XZ4rQ4h7J-aBZ_DceGdHsTSz_yIWH_T3Csb2sHhX8_MNET37cqjh8=",
+                "status": null
+            },
+            {
+                "id": "msg_0e008c53f3a14987006a8b51381c5487d29003bfbe31e101b3",
+                "content": [
+                    {
+                        "annotations": [],
+                        "text": "No active SaaS vendors were identified as auto-renewing within the next 90 days, so no reminders were scheduled.",
+                        "type": "output_text",
+                        "logprobs": []
+                    }
+                ],
+                "role": "assistant",
+                "status": "completed",
+                "type": "message",
+                "phase": "final_answer"
+            }
+        ],
+        "parallel_tool_calls": true,
+        "temperature": 1.0,
+        "tool_choice": "auto",
+        "tools": [
+            {
+                "name": "list_vendors",
+                "parameters": {
+                    "properties": {
+                        "category": {
+                            "description": "category of the purchase items",
+                            "title": "Category",
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "category"
+                    ],
+                    "type": "object"
+                },
+                "strict": false,
+                "type": "function",
+                "allowed_callers": null,
+                "defer_loading": null,
+                "description": "Get a list of vendors for this category of purchase",
+                "output_schema": null
+            },
+            {
+                "name": "get_vendor_record",
+                "parameters": {
+                    "properties": {
+                        "vendor_id": {
+                            "description": "vendor id",
+                            "title": "Vendor Id",
+                            "type": "integer"
+                        }
+                    },
+                    "required": [
+                        "vendor_id"
+                    ],
+                    "type": "object"
+                },
+                "strict": false,
+                "type": "function",
+                "allowed_callers": null,
+                "defer_loading": null,
+                "description": "Get vendor db record based on the vendor id.",
+                "output_schema": null
+            },
+            {
+                "name": "get_contract",
+                "parameters": {
+                    "properties": {
+                        "vendor_id": {
+                            "description": "vendor id",
+                            "title": "Vendor Id",
+                            "type": "integer"
+                        }
+                    },
+                    "required": [
+                        "vendor_id"
+                    ],
+                    "type": "object"
+                },
+                "strict": false,
+                "type": "function",
+                "allowed_callers": null,
+                "defer_loading": null,
+                "description": "Get vendor contract based on the vendor id.",
+                "output_schema": null
+            },
+            {
+                "name": "schedule_reminder",
+                "parameters": {
+                    "properties": {
+                        "vendor_id": {
+                            "description": "vendor id",
+                            "title": "Vendor Id",
+                            "type": "integer"
+                        },
+                        "reminder_date": {
+                            "description": "date for reminder",
+                            "format": "date-time",
+                            "title": "Reminder Date",
+                            "type": "string"
+                        },
+                        "note": {
+                            "description": "Note on the reminder",
+                            "title": "Note",
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "vendor_id",
+                        "reminder_date",
+                        "note"
+                    ],
+                    "type": "object"
+                },
+                "strict": false,
+                "type": "function",
+                "allowed_callers": null,
+                "defer_loading": null,
+                "description": "Get vendor contract based on the vendor id.",
+                "output_schema": null
+            }
+        ],
+        "top_p": 0.98,
+        "background": false,
+        "completed_at": 1787515192.0,
+        "conversation": null,
+        "max_output_tokens": 1000,
+        "max_tool_calls": null,
+        "moderation": null,
+        "previous_response_id": null,
+        "prompt": null,
+        "prompt_cache_key": null,
+        "prompt_cache_options": null,
+        "prompt_cache_retention": "24h",
+        "reasoning": {
+            "context": "all_turns",
+            "effort": "medium",
+            "generate_summary": null,
+            "mode": "standard",
+            "summary": null
+        },
+        "safety_identifier": null,
+        "service_tier": "default",
+        "status": "completed",
+        "text": {
+            "format": {
+                "type": "text"
+            },
+            "verbosity": "medium"
+        },
+        "top_logprobs": 0,
+        "truncation": "disabled",
+        "usage": {
+            "input_tokens": 440,
+            "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+            },
+            "output_tokens": 407,
+            "output_tokens_details": {
+                "reasoning_tokens": 376
+            },
+            "total_tokens": 847
+        },
+        "user": null,
+        "billing": {
+            "payer": "openai"
+        },
+        "frequency_penalty": 0.0,
+        "presence_penalty": 0.0,
+        "store": true,
+        "tool_usage": {
+            "image_gen": {
+                "input_tokens": 0,
+                "input_tokens_details": {
+                    "image_tokens": 0,
+                    "text_tokens": 0
+                },
+                "output_tokens": 0,
+                "output_tokens_details": {
+                    "image_tokens": 0,
+                    "text_tokens": 0
+                },
+                "total_tokens": 0
+            },
+            "web_search": {
+                "num_requests": 0
+            }
+        }
+    }
+]

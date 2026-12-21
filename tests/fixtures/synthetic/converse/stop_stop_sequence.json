@@ -1,0 +1,29 @@
+[
+  {
+    "ResponseMetadata": {
+      "RequestId": "synthetic-stop_sequence",
+      "HTTPStatusCode": 200,
+      "HTTPHeaders": {},
+      "RetryAttempts": 0
+    },
+    "output": {
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "text": "partial answer"
+          }
+        ]
+      }
+    },
+    "stopReason": "stop_sequence",
+    "usage": {
+      "inputTokens": 10,
+      "outputTokens": 5,
+      "totalTokens": 15
+    },
+    "metrics": {
+      "latencyMs": 100
+    }
+  }
+]

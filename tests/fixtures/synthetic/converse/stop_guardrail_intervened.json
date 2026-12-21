@@ -1,0 +1,29 @@
+[
+  {
+    "ResponseMetadata": {
+      "RequestId": "synthetic-guardrail_intervened",
+      "HTTPStatusCode": 200,
+      "HTTPHeaders": {},
+      "RetryAttempts": 0
+    },
+    "output": {
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "text": "I can't help with that."
+          }
+        ]
+      }
+    },
+    "stopReason": "guardrail_intervened",
+    "usage": {
+      "inputTokens": 10,
+      "outputTokens": 5,
+      "totalTokens": 15
+    },
+    "metrics": {
+      "latencyMs": 100
+    }
+  }
+]

@@ -1,0 +1,93 @@
+[
+    {
+        "id": "chatcmpl-EGLmQOlJYlNN4DhutJTVpk7ler9nH",
+        "choices": [
+            {
+                "finish_reason": "tool_calls",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                    "content": null,
+                    "refusal": null,
+                    "role": "assistant",
+                    "annotations": [],
+                    "audio": null,
+                    "function_call": null,
+                    "tool_calls": [
+                        {
+                            "id": "call_7K99jw9HTuvttbq9G2nWPbo5",
+                            "function": {
+                                "arguments": "{\"sign\":\"Sagittarius\"}",
+                                "name": "get_horoscope"
+                            },
+                            "type": "function"
+                        }
+                    ]
+                }
+            }
+        ],
+        "created": 1787565678,
+        "model": "gpt-5.6-sol",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": "default",
+        "system_fingerprint": null,
+        "usage": {
+            "completion_tokens": 20,
+            "prompt_tokens": 152,
+            "total_tokens": 172,
+            "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+            },
+            "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+            }
+        }
+    },
+    {
+        "id": "chatcmpl-EGLmSzDnTchmFFv49xDRUQ76IZG2C",
+        "choices": [
+            {
+                "finish_reason": "stop",
+                "index": 0,
+                "logprobs": null,
+                "message": {
+                    "content": "Sagittarius: Next Tuesday, you\u2019ll befriend a baby otter. \ud83e\udda6\u2728",
+                    "refusal": null,
+                    "role": "assistant",
+                    "annotations": [],
+                    "audio": null,
+                    "function_call": null,
+                    "tool_calls": null
+                }
+            }
+        ],
+        "created": 1787565680,
+        "model": "gpt-5.6-sol",
+        "object": "chat.completion",
+        "moderation": null,
+        "service_tier": "default",
+        "system_fingerprint": null,
+        "usage": {
+            "completion_tokens": 22,
+            "prompt_tokens": 200,
+            "total_tokens": 222,
+            "completion_tokens_details": {
+                "accepted_prediction_tokens": 0,
+                "audio_tokens": 0,
+                "reasoning_tokens": 0,
+                "rejected_prediction_tokens": 0
+            },
+            "prompt_tokens_details": {
+                "audio_tokens": 0,
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+            }
+        }
+    }
+]

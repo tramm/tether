@@ -1,0 +1,1 @@
+{"name": "ToolCallStarted", "content": {"tool_call": {"id": "tooluse_KXC0zAel0LVzXShQot4UKC", "name": "get_weather", "arguments": {"city": "Chennai"}}, "event_name": "ToolCallStarted"}}

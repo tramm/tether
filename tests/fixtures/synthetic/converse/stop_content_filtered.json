@@ -1,0 +1,25 @@
+[
+  {
+    "ResponseMetadata": {
+      "RequestId": "synthetic-content_filtered",
+      "HTTPStatusCode": 200,
+      "HTTPHeaders": {},
+      "RetryAttempts": 0
+    },
+    "output": {
+      "message": {
+        "role": "assistant",
+        "content": []
+      }
+    },
+    "stopReason": "content_filtered",
+    "usage": {
+      "inputTokens": 10,
+      "outputTokens": 5,
+      "totalTokens": 15
+    },
+    "metrics": {
+      "latencyMs": 100
+    }
+  }
+]

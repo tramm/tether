@@ -1,0 +1,55 @@
+[project]
+name = "tether"
+version = "0.1.0"
+description = "An agent runtime built as an event-sourced state machine: every run is an append-only log of facts, so it can stop, wait for a person, and resume anywhere."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=0.120.2",
+    "boto3>=1.43.79",
+    "fastapi[standard]>=0.162.0",
+    "openai>=2.51.0",
+    "opentelemetry-api>=1.45.2",
+    "pydantic>=2.13.4",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tether"]
+
+[tool.pyright]
+include = ["src", "tests", "examples", "main.py"]
+typeCheckingMode = "strict"
+[[tool.pyright.executionEnvironments]]
+root = "tests"
+extraPaths = [".", "src"]  # the examples package (as pytest's pythonpath has it) and the source
+reportMissingParameterType = "none"
+reportUnknownParameterType = "none"
+reportUnknownMemberType = "none"
+reportUnusedFunction = "none"
+
+[tool.pytest.ini_options]
+# The examples are not part of the installed package; tests import them from here.
+pythonpath = ["."]
+markers=[
+    "slow: needs explicit api calls across network",
+]
+
+[tool.uv.sources]
+types-boto3-custom = { path = "vendored/types_boto3_custom-1.43.62-py3-none-any.whl" }
+
+[dependency-groups]
+dev = [
+    "ipython>=9.15.0",
+    "mypy>=2.3.0",
+    "opentelemetry-sdk>=1.45.2",
+    "pyright>=1.1.411",
+    "pytest>=9.1.1",
+    "ruff>=0.16.7",
+    "types-boto3-custom",
+]

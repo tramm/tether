@@ -1,0 +1,29 @@
+[
+  {
+    "ResponseMetadata": {
+      "RequestId": "synthetic-max_tokens",
+      "HTTPStatusCode": 200,
+      "HTTPHeaders": {},
+      "RetryAttempts": 0
+    },
+    "output": {
+      "message": {
+        "role": "assistant",
+        "content": [
+          {
+            "text": "partial answer"
+          }
+        ]
+      }
+    },
+    "stopReason": "max_tokens",
+    "usage": {
+      "inputTokens": 10,
+      "outputTokens": 5,
+      "totalTokens": 15
+    },
+    "metrics": {
+      "latencyMs": 100
+    }
+  }
+]

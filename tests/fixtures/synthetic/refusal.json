@@ -1,0 +1,246 @@
+[
+    {
+        "id": "resp_009ffb451f68ec40006a8c164f18d487d292209f1d87eb28d4",
+        "created_at": 1787565647.0,
+        "error": null,
+        "incomplete_details": null,
+        "instructions": null,
+        "metadata": {},
+        "model": "gpt-5.6-sol",
+        "object": "response",
+        "output": [
+            {
+                "id": "rs_009ffb451f68ec40006a8c16501fb887d294b6311bf570000d",
+                "summary": [],
+                "type": "reasoning",
+                "content": [],
+                "encrypted_content": "gAAAAABqjBZRferMijMx7_fo0kLGabBshUk3PFZirmgtRbmeMYmHN9ePNuTtmHDTnHH_nMkTiWsGCF5qWGrzaDAuDSIYlCKgdQJKeIOWkCDxcScU7UVHBPjuKGi3wQlf3D-21xxMJncE5QdDpmpQloM1j9oPsQ8oiZ9NYFsLVbETHy0FLRYeHJVRSl-nKxW_DYMJ7cy7O7BDogsrma9mnVJ2sz3rflCszuGb2LPAAmyzYisO-PyURKy6ZwUDQfjz_sSknkv-EzhEPZvqZ_9WbgWtUxIovr-tAxO9HuPLG0EnZ4sq2QRvmJ5HL2t1bZJgpnH8pMwAQrWUdbhfZ_4eeWiXuMPQFRRcXFt6qdvS9JMh-NGfFoapWd2pYW51haU57SrOGgOY57E2HRmC3Wg-fXP38sfeB4ZG34eesv061BTA1N2BQ-bV87qfCCllj5RW5M7aRiZKeNtsjrwbWJIc-o4BvKI3818SgZQ8kpFf3Z4R2aKZ4MNbTCB7q3oxQOiTBBzSSI7fWo9pSgIjpzpnz3uPvPRot2CCBd19qalTSLjMicdDEf_llryhJpTPU93uVoSjZEku3VhrElDRQhKwTTa90v08SW2TQGpk7OimsYOoRTB2rlKIXQNFZWPAuEw_x7E6M2lW_IkqaxIHxEKS34zSVc9I1wQrtfRRCEQuHp2A_GWpvn-jsLppWrLU5XFg-gvWkOBuSC4NC8rQETQQ7sj_W28ww0YHtg7RJLXYFVKTE3hG9Hicl2jZJJhERi-iuFf-_HpdwTBg5XFF4TuS3jHEVnzx8gEUDx-eZOdN7lDnRTfrRJKSbHzNgudS1TAtbbjO7p8FM5dQiun0uwqOoYt4Pwkr78zhCSpFXpLgDi3zwafRGyGiDm5BnaoCQenhMv_WT3CB4-NA6nKEYsMfikFitKM08R9WRaOh_IRaMoYntqG15jLxjJpLaqknHsPiRZqrjGsVwQ951bzww3q6IIcvKJj_0vP2uT7d0e0WU_q6-KpG22RaMZU68Ed17I4VSt9rXBPpq9XcZXAwu7rLP4KPxcLlElzhwlXDWiX4nhTjuvZkIPfeF_PUAPjG2Mjv6KbDNZeaZlNJ2psaSNKukfuuHHbA1c0pw0zj8LHERmj4lG5aw8XNsMUJs-aHX-UemjGiPOk0c7IsE2VPgMhzE0q_nWDJsua0pyUNxyIuwmUFEqrEH-BF4gRP_ZZGUpTWXpeuUyU7IK2EYXeZOzDQNXgPmmS_e38uhHzI9C9JegmiBxFD1cYkfLE=",
+                "status": null
+            },
+            {
+                "arguments": "{\"sign\":\"Sagittarius\"}",
+                "call_id": "call_bXyNKRnLpMSpYy2plU5etMVl",
+                "name": "get_horoscope",
+                "type": "function_call",
+                "id": "fc_009ffb451f68ec40006a8c1650683887d2a2faaa1255f12dc7",
+                "caller": null,
+                "namespace": null,
+                "status": "completed"
+            }
+        ],
+        "parallel_tool_calls": true,
+        "temperature": 1.0,
+        "tool_choice": "auto",
+        "tools": [
+            {
+                "name": "get_horoscope",
+                "parameters": {
+                    "properties": {
+                        "sign": {
+                            "description": "star sign of the person",
+                            "title": "Sign",
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "sign"
+                    ],
+                    "type": "object"
+                },
+                "strict": false,
+                "type": "function",
+                "allowed_callers": null,
+                "defer_loading": null,
+                "description": "Get today's horoscope for an astrological sign.",
+                "output_schema": null
+            }
+        ],
+        "top_p": 0.98,
+        "background": false,
+        "completed_at": 1787565648.0,
+        "conversation": null,
+        "max_output_tokens": 1000,
+        "max_tool_calls": null,
+        "moderation": null,
+        "previous_response_id": null,
+        "prompt": null,
+        "prompt_cache_key": null,
+        "prompt_cache_options": null,
+        "prompt_cache_retention": "24h",
+        "reasoning": {
+            "context": "all_turns",
+            "effort": "medium",
+            "generate_summary": null,
+            "mode": "standard",
+            "summary": null
+        },
+        "safety_identifier": null,
+        "service_tier": "default",
+        "status": "completed",
+        "text": {
+            "format": {
+                "type": "text"
+            },
+            "verbosity": "medium"
+        },
+        "top_logprobs": 0,
+        "truncation": "disabled",
+        "usage": {
+            "input_tokens": 70,
+            "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+            },
+            "output_tokens": 39,
+            "output_tokens_details": {
+                "reasoning_tokens": 16
+            },
+            "total_tokens": 109
+        },
+        "user": null,
+        "billing": {
+            "payer": "openai"
+        },
+        "frequency_penalty": 0.0,
+        "presence_penalty": 0.0,
+        "store": true,
+        "tool_usage": {
+            "image_gen": {
+                "input_tokens": 0,
+                "input_tokens_details": {
+                    "image_tokens": 0,
+                    "text_tokens": 0
+                },
+                "output_tokens": 0,
+                "output_tokens_details": {
+                    "image_tokens": 0,
+                    "text_tokens": 0
+                },
+                "total_tokens": 0
+            },
+            "web_search": {
+                "num_requests": 0
+            }
+        }
+    },
+    {
+        "id": "resp_009ffb451f68ec40006a8c16522d4c87d29bf102b98fdb99dc",
+        "created_at": 1787565650.0,
+        "error": null,
+        "incomplete_details": null,
+        "instructions": null,
+        "metadata": {},
+        "model": "gpt-5.6-sol",
+        "object": "response",
+        "output": [
+            {
+                "id": "msg_009ffb451f68ec40006a8c16533d3487d29f3e1505b6792ad4",
+                "content": [
+                    {
+                        "refusal": "Cannot generate content for this input",
+                        "type": "refusal"
+                        
+                    }
+                ],
+                "role": "assistant",
+                "status": "completed",
+                "type": "message",
+                "phase": "final_answer"
+            }
+        ],
+        "parallel_tool_calls": true,
+        "temperature": 1.0,
+        "tool_choice": "auto",
+        "tools": [
+            {
+                "name": "get_horoscope",
+                "parameters": {
+                    "properties": {
+                        "sign": {
+                            "description": "star sign of the person",
+                            "title": "Sign",
+                            "type": "string"
+                        }
+                    },
+                    "required": [
+                        "sign"
+                    ],
+                    "type": "object"
+                },
+                "strict": false,
+                "type": "function",
+                "allowed_callers": null,
+                "defer_loading": null,
+                "description": "Get today's horoscope for an astrological sign.",
+                "output_schema": null
+            }
+        ],
+        "top_p": 0.98,
+        "background": false,
+        "completed_at": 1787565652.0,
+        "conversation": null,
+        "max_output_tokens": 1000,
+        "max_tool_calls": null,
+        "moderation": null,
+        "previous_response_id": null,
+        "prompt": null,
+        "prompt_cache_key": null,
+        "prompt_cache_options": null,
+        "prompt_cache_retention": "24h",
+        "reasoning": {
+            "context": "all_turns",
+            "effort": "medium",
+            "generate_summary": null,
+            "mode": "standard",
+            "summary": null
+        },
+        "safety_identifier": null,
+        "service_tier": "default",
+        "status": "completed",
+        "text": {
+            "format": {
+                "type": "text"
+            },
+            "verbosity": "medium"
+        },
+        "top_logprobs": 0,
+        "truncation": "disabled",
+        "usage": {
+            "input_tokens": 137,
+            "input_tokens_details": {
+                "cache_write_tokens": 0,
+                "cached_tokens": 0
+            },
+            "output_tokens": 26,
+            "output_tokens_details": {
+                "reasoning_tokens": 0
+            },
+            "total_tokens": 163
+        },
+        "user": null,
+        "billing": {
+            "payer": "openai"
+        },
+        "frequency_penalty": 0.0,
+        "presence_penalty": 0.0,
+        "store": true,
+        "tool_usage": {
+            "image_gen": {
+                "input_tokens": 0,
+                "input_tokens_details": {
+                    "image_tokens": 0,
+                    "text_tokens": 0
+                },
+                "output_tokens": 0,
+                "output_tokens_details": {
+                    "image_tokens": 0,
+                    "text_tokens": 0
+                },
+                "total_tokens": 0
+            },
+            "web_search": {
+                "num_requests": 0
+            }
+        }
+    }
+]

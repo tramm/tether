@@ -1,0 +1,14 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+practice/
+# Virtual environments
+.venv
+.env
+
+# Agent run logs (FileEventRepository default)
+/runs/
