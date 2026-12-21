@@ -31,7 +31,9 @@ class BedrockProvider(Provider[BedrockRuntimeClient]):
             connect_timeout=self.config.timeout_s,
             read_timeout=self.config.timeout_s,
         )
-        self._client = boto3.client("bedrock-runtime", config=bedrock_config)
+        # types-boto3 declares an overload per AWS service; those not installed are
+        # unknown, so the overloaded function is "partially unknown" under strict.
+        self._client = boto3.client("bedrock-runtime", config=bedrock_config)  # pyright: ignore[reportUnknownMemberType]
 
     @property
     def client(self) -> BedrockRuntimeClient:

@@ -40,9 +40,6 @@ markers=[
     "slow: needs explicit api calls across network",
 ]
 
-[tool.uv.sources]
-types-boto3-custom = { path = "vendored/types_boto3_custom-1.43.62-py3-none-any.whl" }
-
 [dependency-groups]
 dev = [
     "ipython>=9.15.0",
@@ -51,5 +48,6 @@ dev = [
     "pyright>=1.1.411",
     "pytest>=9.1.1",
     "ruff>=0.16.7",
-    "types-boto3-custom",
+    "types-boto3==1.43.62",  # boto3 stubs and
+    "types-boto3-bedrock-runtime==1.43.62",  # the Bedrock runtime client, for the Converse adapter (dev only)
 ]
